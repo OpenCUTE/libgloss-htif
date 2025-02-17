@@ -40,7 +40,9 @@
 
 #define SYSCALL3(n, a0, a1, a2) \
     htif_syscall((a0), (a1), (a2), (n))
-
+#define SYSCALL7(n, a0, a1, a2, a3, a4, a5, a6) \
+    fe_syscall((n), (a0), (a1), (a2), (a3), (a4), (a5), (a6))
+   
 struct stat;
 struct timespec;
 struct timeval;
