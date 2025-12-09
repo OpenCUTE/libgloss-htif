@@ -34,5 +34,6 @@ name:
     .asciz "chipyard"
 
     .bss
+    .align 4
 __boot_sync:
     .word 0

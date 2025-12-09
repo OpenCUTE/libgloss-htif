@@ -115,13 +115,13 @@ _start:
     bne s0, t0, _start_secondary
 
     /* Zero BSS segment */
-    la t0, __bss_start
-    la t1, __bss_end
-    bgeu t0, t1, 2f
+#     la t0, __bss_start
+#     la t1, __bss_end
+#     bgeu t0, t1, 2f
 1:
-    SREG zero, (t0)
-    addi t0, t0, REGBYTES
-    bltu t0, t1, 1b
+#     SREG zero, (t0)
+#     addi t0, t0, REGBYTES
+#     bltu t0, t1, 1b
 2:
 
     /* Call global constructors */

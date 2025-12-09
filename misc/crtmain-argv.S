@@ -55,5 +55,6 @@ argv:
     .dc.a 0
 argc:
     .word 0
+    .align 4
 __boot_sync:
     .word 0
