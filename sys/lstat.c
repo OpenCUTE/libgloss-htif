@@ -4,6 +4,5 @@
 
 int _lstat(const char *file, struct stat *st)
 {
-    errno = ENOENT;
-    return -1;
+    return SYSCALL2(SYS_lstat, (uintptr_t)file, (uintptr_t)st);
 }
