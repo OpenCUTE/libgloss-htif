@@ -6,6 +6,7 @@
 
 volatile uint64_t tohost __attribute__ ((section (".htif")));
 volatile uint64_t fromhost __attribute__ ((section (".htif")));
+volatile uint64_t platform __attribute__ ((section (".htif")));
 
 static spinlock_t htif_lock = SPINLOCK_INIT;
 

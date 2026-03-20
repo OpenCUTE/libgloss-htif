@@ -1,11 +1,12 @@
 #include "syscall.h"
 #include "htif.h"
 
+// Forward declaration of platform-aware implementation
+void sys_exit(int code) __attribute__ ((noreturn));
+
 void __attribute__ ((noreturn)) _exit(int code)
 {
-    uint64_t cmd = HTIF_TOHOST(0, 0, (code << 1) | 0x1);
-    for (;;) {
-        fromhost = 0;
-        tohost = cmd;
-    }
+    // Use platform-aware implementation
+    sys_exit(code);
+    __builtin_unreachable();
 }

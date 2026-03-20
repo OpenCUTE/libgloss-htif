@@ -25,6 +25,8 @@ libgloss_c_srcs := \
 	misc/tls.c \
 	misc/main.c \
 	misc/htif.c \
+	misc/fpga_uart.c \
+	sys/syscall_dispatch.c \
 	sys/nanosleep.c \
 	sys/access.c \
 	sys/chdir.c \
@@ -163,7 +165,7 @@ check_bins += $(1)
 
 $(1): LDFLAGS += -L $$(builddir)
 $(1): $(2) $$(libgloss_lib) $$(libgloss_lds) $(3)
-	$$(CC) $$(CFLAGS) $(foreach f,$(3),-specs=$(f)) $$(LDFLAGS) \
+	$$(CC) $$(CFLAGS) -I $$(srcdir)/include $(foreach f,$(3),-specs=$(f)) $$(LDFLAGS) \
 		-T $$(libgloss_lds) -Wl,-Map=$$@.map -o $$@ $(2)
 	$$(SIZE) $$@
 endef

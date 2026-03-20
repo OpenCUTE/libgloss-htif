@@ -5,6 +5,7 @@
 
 extern volatile uint64_t tohost;
 extern volatile uint64_t fromhost;
+extern volatile uint64_t platform;
 
 #define HTIF_DEV_SHIFT      56
 #define HTIF_DEV_MASK       0xff
