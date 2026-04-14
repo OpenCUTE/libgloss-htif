@@ -4,6 +4,5 @@
 
 off_t _lseek(int file, off_t ptr, int dir)
 {
-    errno = EBADF;
-    return -1;
+    return SYSCALL3(SYS_lseek, file, ptr, dir);
 }

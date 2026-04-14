@@ -25,5 +25,5 @@ extern volatile uint64_t platform;
 #endif
 
 extern long htif_syscall(uint64_t, uint64_t, uint64_t, unsigned long);
-
+extern long fe_syscall(unsigned long, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 #endif /* _CHIPYARD_HTIF_H */
